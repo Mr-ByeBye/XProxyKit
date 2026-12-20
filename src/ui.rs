@@ -196,15 +196,15 @@ impl Kit {
         }
         bar
     }
-    fn nav(&self, cx: &Cx) -> Div {
+    fn nav(&self, compact: bool, cx: &Cx) -> Div {
         let c = self.colors();
         let mut side = col()
             .w(px(205.))
             .flex_shrink_0()
             .h_full()
             .px(px(12.))
-            .pt(px(20.))
-            .gap(px(6.))
+            .pt(px(if compact { 10. } else { 20. }))
+            .gap(px(if compact { 3. } else { 6. }))
             .border_r_1()
             .border_color(rgb(c.line))
             .bg(rgb(c.bg))
@@ -251,7 +251,7 @@ impl Kit {
                     .px(px(10.))
                     .gap(px(10.))
                     .rounded(px(10.))
-                    .h(px(62.))
+                    .h(px(if compact { 54. } else { 62. }))
                     .bg(rgb(if active { c.tint } else { c.bg }))
                     .hover(|d| d.bg(rgb(c.tint)))
                     .child(icon(client.icon(), 32.))
@@ -277,7 +277,7 @@ impl Kit {
             side = side.child(
                 action(title, a, cx)
                     .gap(px(12.))
-                    .h(px(41.))
+                    .h(px(if compact { 35. } else { 41. }))
                     .px(px(14.))
                     .rounded(px(9.))
                     .when(self.page == Files && id == "folder", |d| d.bg(rgb(c.tint)))
@@ -290,7 +290,7 @@ impl Kit {
             d.child(
                 action("clear-workspace", A::Clear, cx)
                     .gap(px(12.))
-                    .h(px(41.))
+                    .h(px(if compact { 35. } else { 41. }))
                     .px(px(14.))
                     .rounded(px(9.))
                     .hover(|d| d.bg(rgb(c.tint)))
@@ -299,6 +299,21 @@ impl Kit {
             )
         })
         .child(grow())
+        .child(
+            row()
+                .id("contact-author")
+                .cursor_pointer()
+                .on_click(|_, _, cx| cx.open_url("https://mrx.la"))
+                .px(px(14.))
+                .h(px(if compact { 34. } else { 40. }))
+                .gap(px(12.))
+                .rounded(px(9.))
+                .hover(|d| d.bg(rgb(c.tint)))
+                .child(icon("contact", 20.))
+                .child(label("联系作者", 14., c.ink))
+                .child(grow())
+                .child(label("↗", 14., c.sub)),
+        )
         .child(
             row()
                 .mx(px(10.))
@@ -1710,7 +1725,13 @@ impl Render for Kit {
             .text_color(rgb(c.ink))
             .bg(rgb(c.bg))
             .child(self.window_bar(w, cx))
-            .child(row().flex_1().min_h_0().child(self.nav(cx)).child(body))
+            .child(
+                row()
+                    .flex_1()
+                    .min_h_0()
+                    .child(self.nav(w.viewport_size().height < px(730.), cx))
+                    .child(body),
+            )
             .child(foot)
             .on_drop(
                 cx.listener(|s, p: &ExternalPaths, w, cx| s.receive(p.paths().to_vec(), w, cx)),
