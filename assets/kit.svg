@@ -1,0 +1,29 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="shell" x2="0.2" y2="1"><stop stop-color="#758099"/><stop offset=".36" stop-color="#343a4e"/><stop offset="1" stop-color="#070919"/></linearGradient>
+<linearGradient id="slate" x2=".35" y2="1"><stop stop-color="#424c64"/><stop offset=".45" stop-color="#252c40"/><stop offset="1" stop-color="#111525"/></linearGradient>
+<linearGradient id="under" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9caaff"/><stop offset=".45" stop-color="#7a61ff"/><stop offset="1" stop-color="#b56cff"/></linearGradient>
+<linearGradient id="top" x1="0" y1="1" x2=".92" y2="0"><stop stop-color="#2979ff"/><stop offset=".42" stop-color="#32baff"/><stop offset="1" stop-color="#4ef7e9"/></linearGradient>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cae7ff"/></linearGradient>
+<filter id="shade" x="-40%" y="-40%" width="180%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+<path id="tile" d="M128 7C185 7 212 7 231 26S250 72 250 128 250 211 231 230 185 249 128 249 44 249 25 230 6 185 6 128 6 45 25 26 71 7 128 7Z"/>
+<path id="one" d="M59 69C125 69 132 187 197 187"/>
+<path id="two" d="M59 187C125 187 132 69 197 69"/>
+</defs>
+<use xlink:href="#tile" fill="url(#shell)"/>
+<use xlink:href="#tile" transform="translate(3 2) scale(.976)" fill="url(#slate)" stroke="#ffffff" stroke-opacity=".16" stroke-width="1.4"/>
+<g fill="none" stroke-linecap="round">
+<use xlink:href="#one" stroke="#090a19" transform="translate(0 6)" stroke-width="34" filter="url(#shade)"/>
+<use xlink:href="#one" stroke="#56349f" transform="translate(0 3)" stroke-width="33"/>
+<use xlink:href="#one" stroke="url(#under)" stroke-width="33"/>
+<use xlink:href="#two" stroke="#091127" transform="translate(0 6)" stroke-width="38" filter="url(#shade)"/>
+<use xlink:href="#two" stroke="#0c579b" transform="translate(0 3)" stroke-width="34"/>
+<use xlink:href="#two" stroke="url(#top)" stroke-width="34"/>
+<use xlink:href="#two" stroke="#fff" stroke-opacity=".18" transform="translate(0 -6)" stroke-width="10"/>
+</g>
+<g fill="url(#glass)" stroke-width="6">
+<circle cx="59" cy="69" r="21" stroke="#96a0ff"/><circle cx="197" cy="187" r="21" stroke="#b06aff"/>
+<circle cx="59" cy="187" r="21" stroke="#439cff"/><circle cx="197" cy="69" r="21" stroke="#56efe9"/>
+</g>
+<g fill="#29304b"><circle cx="59" cy="69" r="7"/><circle cx="197" cy="187" r="7"/><circle cx="59" cy="187" r="7"/><circle cx="197" cy="69" r="7"/></g>
+</svg>

@@ -1,0 +1,26 @@
+# XProxyKit/1 [0,"PROCESS-NAME,Game.exe,DIRECT","游戏更新走直连",true]
+# XProxyKit/1 [2,"PROCESS-NAME,Code.exe,Seattle","开发工具",true]
+# XProxyKit/1 [3,"DOMAIN-SUFFIX,example.org,Tokyo","包含子域名",true]
+# XProxyKit 示例。虚构地址，仅用于体验编辑。
+mixed-port: 7890
+mode: rule
+allow-lan: false
+find-process-mode: strict
+geo-auto-update: false
+geo-update-interval: 24
+proxies:
+  - {name: Tokyo, type: trojan, server: tokyo.example.org, port: 443, password: example}
+  - {name: Seattle, type: vmess, server: sea.example.org, port: 443, uuid: 00000000-0000-4000-a000-000000000001, alterId: 0, cipher: auto, tls: true}
+proxy-groups:
+  - name: 自动选择
+    type: url-test
+    proxies: [Tokyo, Seattle]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+rules:
+  - PROCESS-NAME,Game.exe,DIRECT
+  - PROCESS-PATH-REGEX,(?i)^D:\\Games\\Arcade\\.*,DIRECT
+  - PROCESS-NAME,Code.exe,Seattle
+  - DOMAIN-SUFFIX,example.org,Tokyo
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - MATCH,自动选择
